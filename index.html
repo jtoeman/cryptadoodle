@@ -100,6 +100,8 @@
   footer a { color:var(--muted); }
   /* Froobaloo hub Next up card (from /kit/froobaloo.js). */
   .froobaloo-next { display:block; margin-top:14px; }
+  /* Email signup box (from /kit/froobaloo.js). The kit's button text is white, so the accent is a darker fuchsia. */
+  .froobaloo-signup { display:block; margin-top:14px; text-align:left; --panel:#211a2c; --ink:#f1eaf7; --ink-soft:#b3a4c2; --line:#33283f; --page:#0f141c; --violet:#a21caf; --focus:#e879f9; --tile-shadow:#0f141c; }
   dialog { border:2px solid var(--accent); border-radius:12px; max-width:400px; width:calc(100% - 24px); color:var(--ink); background:var(--paper); padding:16px; }
   dialog::backdrop { background:rgba(0,0,0,.35); }
   dialog h2 { font-size:18px; margin:0 0 8px; }
@@ -135,6 +137,7 @@
     <p id="finalQuote" class="muted"></p>
     <p><button id="shareBtn" class="primary" type="button">Share result</button> <span id="shareMsg" class="muted"></span></p>
     <froobaloo-next class="froobaloo-next" current="cryptadoodle"></froobaloo-next>
+    <froobaloo-signup class="froobaloo-signup" game="cryptadoodle" location="results"></froobaloo-signup>
   </div>
 
   <div class="stage">
@@ -231,7 +234,7 @@
 
   <footer>
     <p class="credits">Games 100% Conceived and Curated by <a href="https://jeremytoeman.com">Jeremy Toeman</a>. Game Code 100% Built by Claude.</p>
-    <div><a href="https://froobaloo.com">Froobaloo</a> · Build <span id="buildLabel">0.1.0-p3.48</span> (prototype) · <a href="https://ko-fi.com/jeremyt37">Ko-fi</a></div>
+    <div><a href="https://froobaloo.com">Froobaloo</a> · Build <span id="buildLabel">0.1.0-p3.49</span> (prototype) · <a href="https://ko-fi.com/jeremyt37">Ko-fi</a></div>
   </footer>
 </main>
 
@@ -255,7 +258,7 @@ const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 
 // Per-device storage. Private windows or blocked storage just mean no memory between visits.
 // Internal build number. Bump on every deploy. Shown in the footer and sent with every event as "build".
-const BUILD = "0.1.0-p3.48";
+const BUILD = "0.1.0-p3.49";
 const AMP_KEY = "6ae928be8b28b6eb768a79b0fdf1fb3f"; // Amplitude project: Froobaloo (every game reports here, split by the game property)
 const CONSENT_KEY = "cryptadoodle.analytics";
 const DEVICE_KEY = "cryptadoodle.deviceId";
@@ -878,6 +881,11 @@ function track(name, props) {
     }).catch(() => {});
   } catch (e) { /* analytics never breaks the game */ }
 }
+// The hub kit fires froobaloo:signup after a successful email signup. The detail holds only the
+// game id and where the box sat, never the address.
+window.addEventListener("froobaloo:signup", (e) => {
+  track("Email Signup Submitted", { location: (e.detail && e.detail.location) || "results" });
+});
 function setAnalytics(on) {
   storeSet(CONSENT_KEY, on ? "yes" : "no");
   if (on) deviceId();
