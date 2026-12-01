@@ -1,6 +1,6 @@
 # Cryptadoodle
 
-Status: prototype, build 0.1.0-p3.44. Public at froobaloo.com/cryptadoodle/ (In prototype tag on the hub card). Lifecycle: Prototype, then Now testing, then live.
+Status: prototype, build 0.1.0-p3.49. Public at froobaloo.com/cryptadoodle/ (In prototype tag on the hub card). Lifecycle: Prototype, then Now testing, then live.
 Part of the Froobaloo game hub (froobaloo.com). Repo: jtoeman/cryptadoodle.
 
 ## Concept
@@ -72,6 +72,7 @@ Players guess the real letter behind a code letter. Every tile with that code le
 ## Analytics
 
 - Amplitude project Cryptadoodle. Sends nothing until the player taps Allow on the first-visit banner.
+- Email signup: the solved box shows the hub kit's signup box (tag cryptadoodle). Event "Email Signup Submitted" with game and location results, never the address. The address goes only to Kit through the Froobaloo Worker; the Froobaloo privacy page covers it.
 - Events: puzzle_started (date, archive), guess_made (result right/wrong, score, date), puzzle_solved (date, score, max_possible, guesses), share_clicked (date).
 - Sent with the Amplitude HTTP API (no third-party script). A random device ID is created only after Allow.
 - No quote text, names, or accounts are sent. Changed later in Stats: "Share anonymous play events with the developer".
@@ -105,6 +106,7 @@ Players guess the real letter behind a code letter. Every tile with that code le
 - Nothing is public until the owner approves a release.
 
 ## Build log
+
 
 - 0.1.0-p1: first prototype, quotes and scoring rules.
 - 0.1.0-p2: single text entry, tap-to-select tiles.
@@ -149,6 +151,7 @@ Players guess the real letter behind a code letter. Every tile with that code le
 - 0.1.0-p3.18: tutorial steps advance on their action or on Next, so they can't get stuck.
 - 0.1.0-p3.17: How to play is a separate round; today's progress is kept and restored. Tutorial opens with a welcome and the incentive. Letters Used is centered above its column.
 - 0.1.0-p3.16: archive of past quotes (Past puzzles, ?day=), no status concept, tiles up to 40 px.
+- 0.1.0-p3.49: email signup box in the solved box, under Next up. Logs Email Signup Submitted after consent.
 - 0.1.0-p3.48: footer links Froobaloo home; "Past puzzles" renamed "Archive" (shared term).
 - 0.1.0-p3.15: hosted as a hidden test build at froobaloo.com/cryptadoodle/ (noindex, no menu card).
 - 0.1.0-p3.14: How to play and Tutorial are one thing. How to play runs the interactive tutorial, with a blue border.
