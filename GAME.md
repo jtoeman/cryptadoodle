@@ -1,6 +1,6 @@
 # Cryptadoodle
 
-Status: prototype, build 0.1.0-p3.49. Public at froobaloo.com/cryptadoodle/ (In prototype tag on the hub card). Lifecycle: Prototype, then Now testing, then live.
+Status: prototype, build 0.1.0-p3.50. Public at froobaloo.com/cryptadoodle/ (In prototype tag on the hub card). Lifecycle: Prototype, then Now testing, then live.
 Part of the Froobaloo game hub (froobaloo.com). Repo: jtoeman/cryptadoodle.
 
 ## Concept
@@ -44,9 +44,9 @@ Players guess the real letter behind a code letter. Every tile with that code le
 - Shows the score and the max possible score for the puzzle: every guess right, in the best order.
 - The quote is shown on completion.
 
-## Letters Used column
+## Letters Used row
 
-- A column to the right of the gameplay area, under a "Letters Used" header.
+- A row inside the entry panel, right above the guess box, labeled "Letters Used". Hidden while empty. (Was a column to the right of the board until p3.50; moved so the board gets the full width.)
 - Solved letters: every letter found so far, shown in the same color as solved tiles on the board. Shown whatever is selected.
 - Tried letters: when a code letter is selected, the wrong guesses already tried for that code letter, in grey. Wrong guesses for other code letters aren't shown, since they don't affect this guess.
 - Nothing is shown when no tile is selected and nothing is solved.
@@ -54,10 +54,12 @@ Players guess the real letter behind a code letter. Every tile with that code le
 ## Layout
 
 - Mobile first: 375 to 430 px. No horizontal scroll.
-- Words never wrap. Tiles are as large as fits the longest word, up to 40 px, and resize with the window.
-- Order: theme, board, code line, guess box, score, last guess, New puzzle.
+- Words never wrap. Tiles are as large as fits the longest word, up to 44 px, and resize with the window. The board uses the full column width.
+- Header: Froobaloo badge (links to the hub) on the left; How to play, Archive and Stats on the right. Then the title with the theme beside it.
+- Order: header, title and theme, board, Solve quote, footer.
+- Entry panel (selected letter info, Letters Used, guess box, Guess, score). On phones (under 720 px) it is fixed to the bottom of the screen, above the browser toolbar and the home indicator (safe area), and the page is padded by its height so nothing is hidden under it. It floats above the keyboard while typing and goes away once the quote is solved. On desktop it sits under the board.
 - Last guess shows the guessed letter as a tile, then the result: "right, +N" or "wrong, −1".
-- Footer: build number, JeremyToeman.com, Ko-fi, Froobaloo.
+- Footer: links to every other Froobaloo game (from the hub kit's game list), credits, Froobaloo home, build number, Ko-fi.
 
 ## Quotes
 
@@ -97,7 +99,7 @@ Players guess the real letter behind a code letter. Every tile with that code le
 ## Open items
 
 - Playtest 0.1.0-p3.9 and tune scoring values.
-- Small tiles on narrow phones with long words fall below the 44 px tap target. Decide the layout for this.
+- Small tiles on narrow phones with long words (8+ letters) can still fall below the 44 px tap target, though the full-width board makes this rarer since p3.50.
 - Tutorial: confirm step wording after playtest.
 - Tutorial and How to play are one entry point (How to play button). The tutorial runs on the current puzzle.
 - Spoiler exposure: the whole sheet tab is public, so future quotes can be read from the network response. Fix: serve only today and past rows from an Apps Script endpoint, as Caseboard does for its reports.
@@ -107,6 +109,7 @@ Players guess the real letter behind a code letter. Every tile with that code le
 
 ## Build log
 
+- 0.1.0-p3.50: Froobaloo hub fit. Froobaloo badge in the header (way back to the hub); Archive and Stats moved up to the header. Letters Used moved from a side column into the entry panel, so the board uses the full width (bigger tiles, fewer rows). On phones the entry panel with the score is pinned to the bottom, clear of Safari's toolbar. Footer lists the other games.
 
 - 0.1.0-p1: first prototype, quotes and scoring rules.
 - 0.1.0-p2: single text entry, tap-to-select tiles.
