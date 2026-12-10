@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="alldle-verify" content="Ckxwrz10M0Mdz5DQiZ35eqeCxComqKJa">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <title>Cryptadoodle</title>
@@ -22,18 +22,23 @@
   * { box-sizing: border-box; }
   body { margin:0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color:var(--ink); background:var(--paper); }
   .col { max-width:430px; margin:0 auto; padding:12px 12px 24px; min-height:100vh; display:flex; flex-direction:column; gap:12px; }
-  header { display:flex; align-items:center; justify-content:space-between; }
-  h1 { font-size:20px; margin:0; }
+  /* Header: Froobaloo badge (back to the hub) on the left, game actions on the right. */
+  header { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .froobaloo-badge { color:var(--ink); flex:none; }
+  .headBtns { display:flex; gap:6px; flex-wrap:nowrap; }
+  .headBtns button { font-size:13px; padding:0 9px; white-space:nowrap; }
+  .titleRow { display:flex; align-items:baseline; justify-content:space-between; gap:12px; }
+  h1 { font-size:22px; margin:0; flex:none; }
   button { font:inherit; min-height:44px; min-width:44px; border:1px solid var(--line); background:var(--panel); color:var(--ink); border-radius:8px; padding:0 12px; cursor:pointer; }
   button.primary { background:var(--accent); color:var(--on-accent); border-color:var(--accent); font-weight:700; }
   button:disabled { opacity:.4; cursor:default; }
 
-  #scorebar { display:flex; justify-content:center; align-items:baseline; gap:8px; }
-  #scorebar .label { font-size:28px; font-weight:700; color:var(--ink); }
-  #score { font-size:28px; font-weight:700; font-family:var(--mono); color:var(--ok); }
+  #scorebar { display:flex; align-items:baseline; gap:6px; margin-left:8px; }
+  #scorebar .label { font-size:15px; font-weight:600; color:var(--muted); }
+  #score { font-size:24px; font-weight:700; font-family:var(--mono); color:var(--ok); }
   #score.neg { color:var(--bad); }
 
-  #theme { text-align:center; font-size:13px; color:var(--accent); min-height:20px; font-family:var(--mono); letter-spacing:1px; text-transform:uppercase; }
+  #theme { text-align:right; font-size:13px; color:var(--accent); min-height:20px; font-family:var(--mono); letter-spacing:1px; text-transform:uppercase; }
 
   #board { display:flex; flex-wrap:wrap; gap:12px 16px; justify-content:center; padding:4px 0; }
   .word { display:flex; gap:4px; flex:0 0 auto; flex-wrap:nowrap; justify-content:center; }
@@ -60,17 +65,15 @@
   #score.flash { animation: flash .5s; }
   @keyframes flash { 0%,100% { transform:scale(1); } 40% { transform:scale(1.25); } }
 
-  .stage { display:flex; gap:12px; align-items:stretch; }
-  .stage::before { content:""; flex:0 0 64px; } /* same width as the tray column, so the board centers on the page */
-  .play { flex:1; min-width:0; display:flex; flex-direction:column; gap:6px; }
-  #trayWrap { flex:0 0 auto; width:64px; border-left:1px solid var(--line); }
-  .topRow { display:flex; align-items:flex-start; gap:12px; }
+  .play { min-width:0; display:flex; flex-direction:column; gap:6px; }
   #theme { flex:1; min-width:0; }
-  #trayHead { flex:0 0 64px; width:64px; font-size:12px; color:var(--muted); line-height:1.2; text-align:center; margin-top:2px; }
+  /* Letters Used: a row inside the entry panel, right above the guess, using the full width. */
+  #trayRow { display:flex; align-items:center; justify-content:center; gap:6px; margin:0 0 8px; }
+  #trayRow[hidden] { display:none; }
+  #trayHead { flex:none; font-size:12px; color:var(--muted); }
   .chip { display:inline-flex; align-items:center; justify-content:center; width:26px; height:30px; border:1px solid var(--ink); border-radius:6px; background:var(--panel); color:var(--ink); font-weight:800; font-size:16px; vertical-align:middle; }
-  #trayWrap.show { display:block; }
-  #tray { display:flex; flex-wrap:wrap; justify-content:center; width:64px; gap:4px; }
-  #tray span { display:flex; align-items:center; justify-content:center; width:26px; height:30px; border-radius:5px; font-weight:700; font-size:13px; font-family:var(--mono); background:var(--open); color:var(--open-ink); }
+  #tray { display:flex; flex-wrap:wrap; justify-content:center; gap:3px; }
+  #tray span { display:flex; align-items:center; justify-content:center; width:22px; height:26px; border-radius:5px; font-weight:700; font-size:13px; font-family:var(--mono); background:var(--open); color:var(--open-ink); }
   #tray span.found { background:var(--tile-done); color:var(--done-ink); }
   #tray span.tried { background:var(--line); color:var(--ink); }
   #tray-label { font-size:12px; color:var(--muted); text-align:center; }
@@ -79,7 +82,16 @@
   #msg { min-height:24px; text-align:center; font-size:15px; }
   /* The entry panel. On a phone with the keyboard up it floats directly above the keyboard. */
   #dockInner { border:2px solid var(--accent); border-radius:12px; background:var(--paper); padding:8px 8px 10px; }
-  #dockInner.floating { position:fixed; z-index:5; left:50%; transform:translateX(-50%); bottom:var(--kb,0px); width:min(430px, calc(100% - 16px)); box-shadow:0 -4px 14px rgba(0,0,0,.12); }
+  #dockInner.floating { position:fixed; z-index:5; left:0; right:0; margin:0 auto; bottom:var(--kb,0px); width:min(430px, calc(100% - 16px)); box-shadow:0 -4px 14px rgba(0,0,0,.12); }
+  #dock.done { display:none; }
+  /* Phones: the entry panel always sits at the bottom of the screen, above Safari's toolbar and the
+     home indicator, so the guess box and score never hide under browser controls. The page gets
+     bottom padding of the same height (--dockh, set from script) so nothing is covered. */
+  @media (max-width: 719px) {
+    #dock { height:0 !important; }
+    #dockInner { position:fixed; z-index:5; left:0; right:0; margin:0 auto; bottom:var(--kb,0px); width:min(430px, calc(100% - 16px)); padding-bottom:calc(10px + env(safe-area-inset-bottom, 0px)); box-shadow:0 -6px 18px rgba(0,0,0,.45); }
+    .col { padding-bottom:calc(var(--dockh, 0px) + 16px); }
+  }
   .past { border:2px solid var(--accent); border-radius:12px; padding:8px; display:flex; flex-direction:column; gap:6px; max-height:50vh; overflow-y:auto; background:var(--paper); }
   .past[hidden] { display:none; }
   .pastItem { text-align:left; min-height:44px; }
@@ -98,6 +110,8 @@
   /* Same footer as the Froobaloo hub: centred credit line, small type. */
   footer { margin-top:auto; padding:28px 16px 36px; display:flex; flex-direction:column; align-items:center; gap:4px; font-size:.75rem; color:var(--muted); text-align:center; line-height:1.6; }
   footer a { color:var(--muted); }
+  .moreGames { margin:0 0 6px; font-size:13px; }
+  .moreGames a { color:var(--ink); display:inline-block; padding:6px 4px; }
   /* Froobaloo hub Next up card (from /kit/froobaloo.js). */
   .froobaloo-next { display:block; margin-top:14px; }
   /* Email signup box (from /kit/froobaloo.js). The kit's button text is white, so the accent is a darker fuchsia. */
@@ -123,13 +137,19 @@
 <body>
 <main class="col">
   <header>
-    <h1>Cryptadoodle</h1>
-    <button id="helpBtn" type="button">How to play</button>
+    <froobaloo-badge class="froobaloo-badge"></froobaloo-badge>
+    <div class="headBtns">
+      <button id="helpBtn" type="button" aria-label="How to play"><span aria-hidden="true">?</span> How to play</button>
+      <button id="pastBtn" type="button">Archive</button>
+      <button id="statsBtn" type="button">Stats</button>
+    </div>
   </header>
 
-  <div class="topRow">
+  <div id="past" class="past" hidden></div>
+
+  <div class="titleRow">
+    <h1>Cryptadoodle</h1>
     <div id="theme"></div>
-    <div id="trayHead">Letters Used</div>
   </div>
 
   <div id="solvedBox">
@@ -154,24 +174,23 @@
     </div>
   </div>
     <div id="selinfo" aria-live="polite"></div>
+    <div id="trayRow" hidden>
+      <span id="trayHead">Letters Used</span>
+      <div id="tray" aria-label="Letters used"></div>
+    </div>
 
   <form id="entry" class="entry" autocomplete="off">
     <input id="entryBox" type="text" maxlength="1" inputmode="text" autocapitalize="characters"
            autocorrect="off" spellcheck="false" enterkeyhint="go" disabled
            aria-label="Your letter guess">
     <button id="guessBtn" class="primary" type="button" disabled>Guess</button>
+    <div id="scorebar">
+      <span class="label">Score</span>
+      <span id="score">0</span>
+    </div>
   </form>
   </div>
   </div>
-
-  <div id="scorebar">
-    <span class="label">Score</span>
-    <span id="score">0</span>
-  </div>
-  </div>
-
-  <div id="trayWrap">
-    <div id="tray" aria-label="Letters used"></div>
   </div>
   </div>
 
@@ -179,17 +198,13 @@
 
   <div id="msg" aria-live="polite"></div>
 
-  <div class="row">
+  <div class="row" style="justify-content:center">
     <button id="solveBtn" type="button">Solve quote</button>
-    <button id="pastBtn" type="button">Archive</button>
-    <button id="statsBtn" type="button">Stats</button>
   </div>
-
-  <div id="past" class="past" hidden></div>
 
   <dialog id="trayModal" aria-labelledby="trayTitle">
     <h2 id="trayTitle">Letters Used</h2>
-    <p>The column on the right helps you guess well.</p>
+    <p>The Letters Used row, just above your guess, helps you guess well.</p>
     <p>Letters you've solved show in the same color as solved tiles.</p>
     <p>When a code letter is selected, the grey letters are guesses you've already tried for that code letter. Guesses for other code letters aren't shown.</p>
     <p><button id="trayClose" class="primary" type="button">Got it</button></p>
@@ -233,8 +248,9 @@
   </dialog>
 
   <footer>
+    <nav id="moreGames" class="moreGames" aria-label="More Froobaloo games" hidden></nav>
     <p class="credits">Games 100% Conceived and Curated by <a href="https://jeremytoeman.com">Jeremy Toeman</a>. Game Code 100% Built by Claude.</p>
-    <div><a href="https://froobaloo.com">Froobaloo</a> · Build <span id="buildLabel">0.1.0-p3.49</span> (prototype) · <a href="https://ko-fi.com/jeremyt37">Ko-fi</a></div>
+    <div><a href="/">Froobaloo home</a> · Build <span id="buildLabel">0.1.0-p3.50</span> (prototype) · <a href="https://ko-fi.com/jeremyt37">Ko-fi</a></div>
   </footer>
 </main>
 
@@ -258,7 +274,7 @@ const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 
 // Per-device storage. Private windows or blocked storage just mean no memory between visits.
 // Internal build number. Bump on every deploy. Shown in the footer and sent with every event as "build".
-const BUILD = "0.1.0-p3.49";
+const BUILD = "0.1.0-p3.50";
 const AMP_KEY = "6ae928be8b28b6eb768a79b0fdf1fb3f"; // Amplitude project: Froobaloo (every game reports here, split by the game property)
 const CONSENT_KEY = "cryptadoodle.analytics";
 const DEVICE_KEY = "cryptadoodle.deviceId";
@@ -521,7 +537,8 @@ function keepSelectedVisible() {
   const top = vv ? vv.offsetTop : 0;
   // Keep the selected tile above the entry panel, which floats over the bottom on a phone.
   const rect = el.getBoundingClientRect();
-  const dockTop = dockInner.classList.contains("floating") ? dockInner.getBoundingClientRect().top : (vv ? vv.offsetTop + vv.height : window.innerHeight);
+  const dockFixed = getComputedStyle(dockInner).position === "fixed";
+  const dockTop = dockFixed ? dockInner.getBoundingClientRect().top : (vv ? vv.offsetTop + vv.height : window.innerHeight);
   const limit = Math.min(top + 120, dockTop - rect.height - 24);
   const delta = rect.top - limit;
   if (Math.abs(delta) > 4) { lastScrollAdjust = performance.now(); window.scrollBy({ top: delta, behavior: "auto" }); }
@@ -557,6 +574,14 @@ if (window.visualViewport) {
   window.visualViewport.addEventListener("scroll", scheduleDock);
 }
 entry.addEventListener("blur", () => setTimeout(updateDock, 300));
+// Phones: the entry panel is fixed to the bottom, so pad the page by its height.
+function syncDockHeight() {
+  const d = document.getElementById("dock"), di = document.getElementById("dockInner");
+  const fixed = getComputedStyle(di).position === "fixed" && !d.classList.contains("done");
+  document.documentElement.style.setProperty("--dockh", (fixed ? di.offsetHeight : 0) + "px");
+}
+if (window.ResizeObserver) new ResizeObserver(syncDockHeight).observe(dockInner);
+window.addEventListener("resize", syncDockHeight);
 
 function showAlert(letter, detail, good) {
   const a = document.getElementById("alert");
@@ -858,6 +883,22 @@ let guessCount = 0;         // guesses made on the current puzzle (analytics onl
 // Analytics: only after the player says yes. Plain HTTP API, no third-party script.
 // Sends no quote text, names, or accounts: just the event, the date, and numbers.
 (function () { const b = document.getElementById("buildLabel"); if (b) b.textContent = BUILD; })();
+// Footer: links to every other Froobaloo game, from the hub's game list (kit).
+(function () {
+  const nav = document.getElementById("moreGames");
+  const games = window.Froobaloo && window.Froobaloo.games;
+  if (!nav || !games) return;
+  const others = games.filter(g => g.id !== "cryptadoodle");
+  if (!others.length) return;
+  nav.append("More games: ");
+  others.forEach((g, i) => {
+    if (i) nav.append(" · ");
+    const a = document.createElement("a");
+    a.href = g.path; a.textContent = g.name;
+    nav.appendChild(a);
+  });
+  nav.hidden = false;
+})();
 function analyticsOn() { return storeGet(CONSENT_KEY) === "yes"; }
 function deviceId() {
   let id = storeGet(DEVICE_KEY);
@@ -963,10 +1004,10 @@ function fitTiles() {
   const play = document.querySelector(".play");
   const maxLen = Math.max(...puzzle.words.map(w => w.length));
   const avail = (play.clientWidth || 340) - 8;
-  const w = Math.max(14, Math.min(40, Math.floor((avail - (maxLen - 1) * 4) / maxLen)));
+  const w = Math.max(14, Math.min(44, Math.floor((avail - (maxLen - 1) * 4) / maxLen)));
   const st = document.documentElement.style;
   st.setProperty("--tw", w + "px");
-  st.setProperty("--th", Math.round(w * 1.18) + "px");
+  st.setProperty("--th", Math.round(w * 1.12) + "px");
   st.setProperty("--tf", Math.max(9, Math.round(w * 0.53)) + "px");
 }
 window.addEventListener("resize", () => { if (puzzle) { fitTiles(); } });
@@ -1042,6 +1083,10 @@ function render() {
     s.className = cls;
     tray.appendChild(s);
   });
+  document.getElementById("trayRow").hidden = show.length === 0;
+  // The entry panel goes away once the quote is solved.
+  document.getElementById("dock").classList.toggle("done", revealed.size === totalCodeLetters());
+  if (typeof syncDockHeight === "function") syncDockHeight();
 }
 
 // Tile taps: one delegated listener, so taps always reach select().
