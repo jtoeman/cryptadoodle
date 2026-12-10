@@ -1,6 +1,6 @@
 # Cryptadoodle
 
-Status: prototype, build 0.1.0-p3.50. Public at froobaloo.com/cryptadoodle/ (In prototype tag on the hub card). Lifecycle: Prototype, then Now testing, then live.
+Status: prototype, build 0.1.0-p3.51. Public at froobaloo.com/cryptadoodle/ (In prototype tag on the hub card). Lifecycle: Prototype, then Now testing, then live.
 Part of the Froobaloo game hub (froobaloo.com). Repo: jtoeman/cryptadoodle.
 
 ## Concept
@@ -109,6 +109,7 @@ Players guess the real letter behind a code letter. Every tile with that code le
 
 ## Build log
 
+- 0.1.0-p3.51: share tracking. Share Tapped replaces Share Clicked; Share Completed (method share_sheet or clipboard) fires when the share sheet closes without a cancel or the copy works.
 - 0.1.0-p3.50: Froobaloo hub fit. Froobaloo badge in the header (way back to the hub); Archive and Stats moved up to the header. Letters Used moved from a side column into the entry panel, so the board uses the full width (bigger tiles, fewer rows). On phones the entry panel with the score is pinned to the bottom, clear of Safari's toolbar. Footer lists the other games.
 
 - 0.1.0-p1: first prototype, quotes and scoring rules.

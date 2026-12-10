@@ -250,7 +250,7 @@
   <footer>
     <nav id="moreGames" class="moreGames" aria-label="More Froobaloo games" hidden></nav>
     <p class="credits">Games 100% Conceived and Curated by <a href="https://jeremytoeman.com">Jeremy Toeman</a>. Game Code 100% Built by Claude.</p>
-    <div><a href="/">Froobaloo home</a> · Build <span id="buildLabel">0.1.0-p3.50</span> (prototype) · <a href="https://ko-fi.com/jeremyt37">Ko-fi</a></div>
+    <div><a href="/">Froobaloo home</a> · Build <span id="buildLabel">0.1.0-p3.51</span> (prototype) · <a href="https://ko-fi.com/jeremyt37">Ko-fi</a></div>
   </footer>
 </main>
 
@@ -274,7 +274,7 @@ const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 
 // Per-device storage. Private windows or blocked storage just mean no memory between visits.
 // Internal build number. Bump on every deploy. Shown in the footer and sent with every event as "build".
-const BUILD = "0.1.0-p3.50";
+const BUILD = "0.1.0-p3.51";
 const AMP_KEY = "6ae928be8b28b6eb768a79b0fdf1fb3f"; // Amplitude project: Froobaloo (every game reports here, split by the game property)
 const CONSENT_KEY = "cryptadoodle.analytics";
 const DEVICE_KEY = "cryptadoodle.deviceId";
@@ -852,7 +852,10 @@ function shareImage() {
 
 async function shareResult() {
   const text = shareText();
-  track("Share Clicked", { date: puzzle.date, puzzle_date: puzzle.date, score: score });
+  const shareProps = { date: puzzle.date, puzzle_date: puzzle.date, score: score };
+  track("Share Tapped", shareProps);
+  // Sheet closed without a cancel, or the copy worked. We can't tell if a message was sent.
+  const completed = (method) => track("Share Completed", Object.assign({ method: method }, shareProps));
   const msg = document.getElementById("shareMsg");
   let blob = null;
   try { blob = await shareImage(); } catch (e) { blob = null; }
@@ -861,13 +864,13 @@ async function shareResult() {
       if (blob) {
         const file = new File([blob], `cryptadoodle-${puzzle.date || "today"}.png`, { type: "image/png" });
         if (!navigator.canShare || navigator.canShare({ files: [file] })) {
-          await navigator.share({ text, files: [file] }); msg.textContent = ""; return;
+          await navigator.share({ text, files: [file] }); msg.textContent = ""; completed("share_sheet"); return;
         }
       }
-      await navigator.share({ text }); msg.textContent = ""; return;
+      await navigator.share({ text }); msg.textContent = ""; completed("share_sheet"); return;
     } catch (e) { if (e && e.name === "AbortError") return; }
   }
-  try { await navigator.clipboard.writeText(text); msg.textContent = "Copied to clipboard."; }
+  try { await navigator.clipboard.writeText(text); msg.textContent = "Copied to clipboard."; completed("clipboard"); }
   catch (e) { msg.textContent = "Couldn't copy. Your result: " + text; }
 }
 
